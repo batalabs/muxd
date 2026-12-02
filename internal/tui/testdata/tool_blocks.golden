@@ -1,0 +1,56 @@
+== explored, reads merged width=80
+• Explored
+  └ Read internal/tui/view.go, go.mod
+    Search TODO in internal
+  + Show details (ctrl+o)
+== explored, details shown width=80
+• Explored
+  └ Read go.mod
+      Read 3 lines
+    Search TODO in internal
+      Found 2 matches
+  − Hide details (ctrl+o)
+== edited with diff width=80
+• Edited
+  └ main.go +2 -1
+      4   import "fmt"
+      5   
+      6   func main() {
+      7 -     fmt.Println("hello")                                              
+      7 +     fmt.Println("hello, muxd")                                        
+      8 +     fmt.Println("ready")                                              
+      9   }
+== ran with preview width=80
+• Ran
+  └ go test ./...
+      ok  a
+      ok  b
+      ok  c
+      … +3 lines
+  + Show details (ctrl+o)
+== ran and failed width=80
+• Ran
+  └ make
+      Error: make: *** No rule to make target
+== declined edit width=80
+• Edited
+  └ x.go
+      Declined. Tell muxd what to do instead.
+== plan width=80
+• Updated plan
+  └ ☒ plan
+    ◐ build
+== other tool width=80
+• Remember
+  └ key: db
+    Saved db
+== narrow edit width=40
+• Edited
+  └ main.go +2 -1
+      4   import "fmt"
+      5   
+      6   func main() {
+      7 -     fmt.Println("hello")      
+      7 +     fmt.Println("hello, muxd")
+      8 +     fmt.Println("ready")      
+      9   }

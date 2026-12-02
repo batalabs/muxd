@@ -1,0 +1,19 @@
+{
+  "name": "muxd-hub-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "bun run typecheck && bun build src/main.tsx --target browser --production --outfile ../internal/hub/static/react/app.js"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-aria-components": "1.22.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "typescript": "7.0.2"
+  }
+}

@@ -1,0 +1,41 @@
+{{define "content"}}
+<div class="page-header">
+  <h2>Sessions</h2>
+  <div class="meta">{{.Total}} sessions · ${{printf "%.2f" .TotalCost}} · {{printf "%.1f" .TotalTokens}}k tokens</div>
+</div>
+
+<div class="filters">
+  <input type="text" name="q" class="input" placeholder="Search by title, ID, or path..."
+    hx-get="/sessions" hx-trigger="keyup changed delay:300ms" hx-target="#session-grid" hx-vals='{"partial":"1"}'>
+  <select name="node" class="select" hx-get="/sessions" hx-trigger="change" hx-target="#session-grid" hx-vals='{"partial":"1"}'>
+    <option value="">All workers</option>
+    {{range .NodeNames}}<option value="{{.}}">{{.}}</option>{{end}}
+  </select>
+  <select name="model" class="select" hx-get="/sessions" hx-trigger="change" hx-target="#session-grid" hx-vals='{"partial":"1"}'>
+    <option value="">All models</option>
+    {{range .Models}}<option value="{{.}}">{{.}}</option>{{end}}
+  </select>
+</div>
+
+<div id="session-grid">
+  {{if .Sessions}}
+  {{range .Sessions}}
+  <div class="card" style="margin-bottom:0.5rem;">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <div class="title">{{.Title}}</div>
+        <div class="subtitle">
+          <a href="/nodes/{{.NodeID}}">{{.NodeName}}</a> · {{.Provider}}/{{.Model}}
+        </div>
+      </div>
+      <div style="text-align:right;font-size:0.8rem;color:var(--text-muted);white-space:nowrap;">
+        ${{printf "%.4f" .Cost}} · {{printf "%.1f" .Tokens}}k · {{.TimeAgo}}
+      </div>
+    </div>
+  </div>
+  {{end}}
+  {{else}}
+  <div class="empty">No sessions found</div>
+  {{end}}
+</div>
+{{end}}

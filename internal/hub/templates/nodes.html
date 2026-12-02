@@ -1,0 +1,36 @@
+{{define "content"}}
+<div class="page-header">
+  <h2>Workers</h2>
+  <button class="btn btn-ghost btn-sm" hx-get="/nodes" hx-target="main" hx-swap="innerHTML" title="Refresh">↻</button>
+</div>
+
+{{if .Nodes}}
+<div style="display:flex;flex-direction:column;gap:0.5rem;">
+  {{range .Nodes}}
+  <div class="card" style="margin-bottom:0;">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <div style="display:flex;align-items:center;gap:0.5rem;">
+          <a href="/nodes/{{.ID}}" style="text-decoration:none;color:inherit;" class="title">{{.Name}}</a>
+          <span class="dot {{if eq .Status "online"}}dot-green{{else}}dot-gray{{end}}"></span>
+        </div>
+        <div class="subtitle">{{.Platform}}/{{.Arch}} · {{.Version}}</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:1rem;">
+        <div style="text-align:right;font-size:0.8rem;color:var(--text-muted);white-space:nowrap;">
+          {{.Provider}}/{{.Model}} · {{.Tools}} tools · {{.MCP}} MCP
+        </div>
+        <button class="delete-btn" hx-delete="/nodes/{{.ID}}" hx-target="main" hx-swap="innerHTML" hx-confirm='Remove worker "{{.Name}}"? It will reappear if still connected.'>✕</button>
+      </div>
+    </div>
+  </div>
+  {{end}}
+</div>
+{{else}}
+<div class="empty">
+  No workers connected
+  {{if .AccountMode}}<div class="hint"><a href="/access/workers">Pair a worker</a> to get started.</div>{{end}}
+  {{if .LocalMode}}<div class="hint"><a href="/local/models">Choose a model</a> to start the built-in worker.</div>{{end}}
+</div>
+{{end}}
+{{end}}

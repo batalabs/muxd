@@ -1,0 +1,77 @@
+/* Worker page: the machine's live figures (web/src/machine.tsx). */
+
+/* Stat cards with sparklines. */
+.mc-wait { margin-bottom: 24px; }
+.mc-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; margin-bottom: 24px; }
+.mc-stat { padding: 12px 16px 0; min-width: 0; box-shadow: 1px 0 0 var(--line), 0 1px 0 var(--line); display: flex; flex-direction: column; }
+.mc-stat-l { color: var(--t3); font-size: 12px; margin-top: 2px; }
+.mc-stat-v { font-size: 20px; font-weight: 600; color: var(--t0); font-variant-numeric: tabular-nums; line-height: 1.3;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mc-stat-v small { font-size: 12px; font-weight: 500; color: var(--t3); margin-left: 6px; }
+.mc-net { font-size: 17px; }
+.mc-spark { display: block; width: calc(100% + 32px); height: 36px; margin: auto -16px 0; padding-top: 8px; }
+.mc-stat:not(:has(.mc-spark)) { padding-bottom: 12px; }
+.mc-spark-line { fill: none; stroke: var(--acc); stroke-width: 1.5; stroke-linejoin: round; }
+.mc-spark-area { fill: var(--acc); fill-opacity: .12; stroke: none; }
+@media (max-width: 1100px) { .mc-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Main column. */
+.mc-main { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.mc-main > .c-card + .c-card { margin-top: 0; }
+.mc-h3 { margin: 12px 0 8px; font-size: 12px; font-weight: 500; color: var(--t3); }
+.mc-h3:first-of-type { margin-top: 0; }
+.mc-num { color: var(--t2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mc-meta { color: var(--t4); font-weight: 400; font-size: 12px; }
+
+/* Meters. */
+.mc-meter { display: block; height: 6px; border-radius: 3px; background: var(--sel); overflow: hidden; min-width: 0; }
+.mc-fill { display: block; height: 100%; border-radius: 3px; background: var(--acc-solid); transition: width .3s; }
+.mc-fill--warn { background: var(--warn); }
+.mc-fill--bad { background: var(--bad); }
+@media (prefers-reduced-motion: reduce) { .mc-fill { transition: none; } }
+
+/* Per-core meters. */
+.mc-cores { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px 18px; margin-bottom: 16px; }
+.mc-core { display: grid; grid-template-columns: 20px minmax(0, 1fr) 40px; gap: 8px; align-items: center; font-size: 12px; }
+.mc-core-n { color: var(--t4); font-variant-numeric: tabular-nums; text-align: right; }
+.mc-core-v { color: var(--t2); font-variant-numeric: tabular-nums; text-align: right; }
+
+/* Labelled bars: memory, disks, GPU memory. */
+.mc-bars { display: flex; flex-direction: column; gap: 14px; }
+.mc-bar-h { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 6px; min-width: 0; }
+.mc-bar-h .c-p { min-width: 0; }
+.mc-bar .c-m { margin-top: 5px; }
+
+/* Drives. */
+.mc-drives { margin-top: 16px; border-top: 1px solid var(--line2); padding-top: 12px; }
+.mc-drive { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 4px 0; }
+
+/* GPUs. */
+.mc-gpus { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.mc-gpus .c-card + .c-card { margin-top: 0; }
+.mc-gpus .c-card-h h2 { color: var(--t1); font-weight: 600; overflow-wrap: anywhere; }
+.mc-gpus .c-card > .c-m { margin-top: 10px; }
+
+/* Process table. */
+.mc-table { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+.mc-tr { display: grid; grid-template-columns: minmax(0, 1fr) 72px 64px 80px; gap: 12px; padding: 8px 16px; border-top: 1px solid var(--line2); align-items: baseline; }
+.mc-tr:first-child { border-top: 0; }
+.mc-tr:not(.mc-th):hover { background: var(--hover); }
+.mc-th { color: var(--t4); font-size: 11px; background: var(--panel); }
+.mc-name { color: var(--t1); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mc-r, .mc-pid { text-align: right; }
+
+/* Side column. */
+.mc-addrs { display: flex; flex-direction: column; gap: 2px; font-family: var(--mono); font-size: 12px; }
+
+@media (max-width: 640px) {
+  .mc-stat { padding: 10px 12px 0; }
+  .mc-spark { width: calc(100% + 24px); margin: auto -12px 0; }
+  .mc-stat-v { font-size: 17px; }
+  .mc-stat-v small { display: block; margin-left: 0; }
+  .mc-net { font-size: 15px; }
+  .mc-cores { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; }
+  .mc-core { grid-template-columns: 18px minmax(0, 1fr) 34px; gap: 6px; }
+  .mc-tr { grid-template-columns: minmax(0, 1fr) 52px 64px; padding: 8px 12px; }
+  .mc-pid { display: none; }
+}

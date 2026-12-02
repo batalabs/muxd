@@ -1,0 +1,45 @@
+/* App shell: sidebar, main area and phone menu (Cove kit layout). */
+.s-app { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); height: 100vh; overflow: hidden; }
+.s-main { overflow: auto; min-width: 0; height: 100vh; position: relative; }
+.s-main:focus { outline: none; }
+
+.s-side { border-right: 1px solid var(--line); padding: 14px 10px 10px; display: flex; flex-direction: column; gap: 2px; min-height: 0; overflow-y: auto; overflow-x: hidden; }
+.s-brand { display: flex; align-items: center; gap: 9px; padding: 3px 8px 14px; font-weight: 600; color: var(--t0); font-size: 14px; letter-spacing: -0.01em; }
+.s-brand img { flex: none; width: 20px; height: 20px; }
+.s-ver { margin-left: auto; color: var(--t4); font-size: 11px; font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: 0; }
+.s-group { display: flex; flex-direction: column; gap: 1px; }
+.s-gtitle { color: var(--t4); font-size: 11px; padding: 14px 8px 4px; text-transform: uppercase; letter-spacing: .05em; font-weight: 500; }
+.s-item { display: flex; align-items: center; gap: 10px; height: 30px; padding: 0 8px; border-radius: 6px; color: var(--t2); outline: none; cursor: default; }
+.s-item:hover, .s-item[data-hovered] { color: var(--t1); background: var(--hover); }
+.s-item[aria-current] { background: var(--sel); color: var(--t0); }
+.s-item:focus-visible, .s-item[data-focus-visible] { outline: 2px solid var(--acc); outline-offset: -2px; }
+.s-item svg { color: var(--t3); }
+.s-item[aria-current] svg { color: var(--t1); }
+.s-label { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.s-n { color: var(--t4); font-size: 12px; font-variant-numeric: tabular-nums; }
+.s-theme { margin-top: auto; padding: 12px 4px 0 8px; }
+.s-theme .c-segs { display: flex; width: 100%; }
+.s-theme .c-tab { flex: 1; text-align: center; padding: 3px 6px; font-size: 12px; }
+.s-theme + .s-foot { margin-top: 0; }
+.s-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 10px 4px 0 8px; }
+.s-live { min-width: 0; font-size: 12px; }
+.s-live-text { color: var(--t3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.s-skip { position: fixed; left: 12px; top: -48px; z-index: 300; background: var(--acc-solid); color: var(--acc-ink); padding: 8px 12px; border-radius: var(--r); font-weight: 600; transition: top .12s; }
+.s-skip:focus { top: 12px; }
+
+/* Phone: top bar with a menu drawer. */
+.s-mtop { display: none; }
+@media (max-width: 640px) {
+  .s-app { grid-template-columns: minmax(0, 1fr); grid-template-rows: 48px minmax(0, 1fr); height: 100dvh; }
+  .s-app > .s-side { display: none; }
+  .s-main { height: calc(100dvh - 48px); }
+  .s-mtop { display: flex; align-items: center; gap: 8px; padding: 0 12px 0 6px; border-bottom: 1px solid var(--line); background: var(--bg); color: var(--t0); font-weight: 600; min-width: 0; }
+  .s-mtop img { width: 20px; height: 20px; }
+  .s-mtitle { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+.s-moverlay { justify-content: flex-start; }
+.s-mdrawer { height: 100%; width: min(280px, 85vw); background: var(--bg); border-right: 1px solid var(--line); box-shadow: 12px 0 40px var(--shadow-side); outline: none; }
+.s-mdrawer[data-entering] { animation: cove-slide-in-left .18s ease-out; }
+.s-mdialog { height: 100%; outline: none; display: flex; }
+.s-mdialog .s-side { flex: 1; border-right: 0; }

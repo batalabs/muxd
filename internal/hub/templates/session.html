@@ -1,0 +1,11 @@
+{{define "content"}}
+{{with .SessionPage}}{{with .Session}}
+<div class="page-header"><h2>{{if .Title}}{{.Title}}{{else}}Untitled session{{end}}</h2></div>
+<div class="card">
+  <p>Session <code>{{.ID}}</code></p>
+  <p>{{.WorkerName}}{{if not .WorkerOnline}} (offline){{end}} · {{.ModelLabel}}{{if .Workspace}} · <code>{{.Workspace}}</code>{{end}}</p>
+  {{if .Member}}<p>Started by {{.Member}}</p>{{end}}
+  <p>Continue in a terminal connected to this Hub: <code>/resume {{.ID}}</code></p>
+</div>
+{{end}}{{end}}
+{{end}}

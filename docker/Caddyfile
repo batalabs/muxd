@@ -1,0 +1,7 @@
+# HTTPS in front of the muxd Hub. Caddy shares the hub container's network,
+# so it reaches the Hub on loopback, which is the only address the Hub serves.
+# Caddy keeps the Host header and sets X-Forwarded-Proto, as the Hub requires.
+{$MUXD_HUB_PUBLIC_ORIGIN:https://localhost:8443} {
+	tls internal
+	reverse_proxy 127.0.0.1:4097
+}

@@ -1,0 +1,46 @@
+{{define "content"}}
+<div class="page-header">
+  <h2>Memory</h2>
+  <span class="meta">{{.FactCount}} facts</span>
+</div>
+
+<p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:1.5rem;">
+  Shared memory facts synced across all workers. Facts saved on one worker appear on all others automatically.
+</p>
+
+<div class="card" style="margin-bottom:1.5rem;">
+  <h3 class="section-title">Add Fact</h3>
+  <form hx-post="/memory" hx-target="#fact-list" hx-swap="innerHTML">
+    <div style="display:flex;gap:0.75rem;">
+      <input type="text" name="key" class="input" placeholder="Key" style="width:12rem;" required>
+      <input type="text" name="value" class="input" placeholder="Value" required>
+      <button type="submit" class="btn btn-primary">Add</button>
+    </div>
+  </form>
+</div>
+
+<div id="fact-list" class="fact-list">
+  {{if .Facts}}
+  {{range .Facts}}
+  <div class="fact-item">
+    <div style="display:flex;align-items:center;gap:1rem;min-width:0;flex:1;">
+      <span class="fact-key">{{.Key}}</span>
+      <span style="color:var(--text-dim);">=</span>
+      <span class="fact-value" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{.Value}}</span>
+    </div>
+    <div class="fact-actions">
+      <form hx-delete="/memory" hx-target="#fact-list" hx-swap="innerHTML" style="display:inline;">
+        <input type="hidden" name="key" value="{{.Key}}">
+        <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+      </form>
+    </div>
+  </div>
+  {{end}}
+  {{else}}
+  <div class="empty" style="padding:2rem 0;">
+    No memory facts yet
+    <div class="hint">Facts are saved with /config set or by the agent</div>
+  </div>
+  {{end}}
+</div>
+{{end}}

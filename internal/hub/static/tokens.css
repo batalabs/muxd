@@ -1,0 +1,150 @@
+/* muxd design tokens, from the Cove kit (calm, dense). Every color in the UI
+   comes from here. Dark is the default; light applies when the system asks for
+   it, unless <html data-theme="dark"> overrides, or when <html data-theme="light">.
+   The accent is the purple from the muxd logo. Text tokens meet WCAG AA (4.5:1)
+   on every surface they sit on (bg, panel, raised, hover, sel). */
+@font-face {
+  font-family: 'Inter Variable';
+  src: url('/static/fonts/inter-latin-wght-normal.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/static/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --font: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+  --r-sm: 5px;
+  --r: 7px;
+  --r-lg: 10px;
+  --side: 216px;
+  --detail: 420px;
+
+  /* Dark surfaces. */
+  --bg: #0e0f11;
+  --panel: #131417;
+  --raised: #17181c;
+  --line: #222428;
+  --line2: #1b1d21;
+  --hover: #16181b;
+  --sel: #1c1e22;
+  --ctl-line: #2c2f35;
+  --ctl-hover: #23252a;
+  --ctl-press: #282b30;
+  --sel-line: #31343a;
+  --focus-line: #3d4047;
+  --track: #2f3238;
+
+  /* Text, brightest to dimmest. Soft off-white avoids glare on near-black. */
+  --t0: #f3f3f5;
+  --t1: #e6e7ea;
+  --t-body: #d5d6da;
+  --t2: #b0b3ba;
+  --t3: #a2a5ad;
+  --t4: #9497a0;
+  --t-ph: #9497a0;
+  --code-t: #d0d2d7;
+
+  /* Accent: --acc for text, focus and indicators; --acc-solid fills buttons. */
+  --acc: #bb98e6;
+  --acc-solid: #874db1;
+  --acc-solid-hover: #965bc2;
+  --acc-solid-pressed: #7a43a3;
+  --acc-ink: #ffffff;
+
+  --ok: #4ade80;
+  --bad: #f87171;
+  --warn: #fb923c;
+  --info: #38bdf8;
+
+  --scrim: rgba(0, 0, 0, .45);
+  --shadow-pop: 0 12px 32px rgba(0, 0, 0, .5);
+  --shadow-side: rgba(0, 0, 0, .4);
+  --scroll-thumb: #26282d;
+  --skel-hi: #222429;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #ffffff;
+    --panel: #f7f7f9;
+    --raised: #ffffff;
+    --line: #e3e4e8;
+    --line2: #ecedf0;
+    --hover: #f4f5f7;
+    --sel: #eceef1;
+    --ctl-line: #d6d8dd;
+    --ctl-hover: #e5e7eb;
+    --ctl-press: #dcdfe3;
+    --sel-line: #cfd2d8;
+    --focus-line: #a9adb5;
+    --track: #c9ccd2;
+    --t0: #111215;
+    --t1: #1c1e22;
+    --t-body: #2a2c31;
+    --t2: #4d5058;
+    --t3: #5a5d66;
+    --t4: #666972;
+    --t-ph: #666972;
+    --code-t: #33363c;
+    --acc: #7b3fa8;
+    --acc-solid-hover: #7a43a3;
+    --acc-solid-pressed: #6c3a92;
+    --ok: #12733a;
+    --bad: #b8352f;
+    --warn: #a8420a;
+    --info: #0369a1;
+    --scrim: rgba(16, 18, 24, .28);
+    --shadow-pop: 0 12px 32px rgba(16, 18, 24, .14);
+    --shadow-side: rgba(16, 18, 24, .14);
+    --scroll-thumb: #d3d5da;
+    --skel-hi: #f2f3f5;
+    color-scheme: light;
+  }
+}
+
+:root[data-theme="light"] {
+  --bg: #ffffff;
+  --panel: #f7f7f9;
+  --raised: #ffffff;
+  --line: #e3e4e8;
+  --line2: #ecedf0;
+  --hover: #f4f5f7;
+  --sel: #eceef1;
+  --ctl-line: #d6d8dd;
+  --ctl-hover: #e5e7eb;
+  --ctl-press: #dcdfe3;
+  --sel-line: #cfd2d8;
+  --focus-line: #a9adb5;
+  --track: #c9ccd2;
+  --t0: #111215;
+  --t1: #1c1e22;
+  --t-body: #2a2c31;
+  --t2: #4d5058;
+  --t3: #5a5d66;
+  --t4: #666972;
+  --t-ph: #666972;
+  --code-t: #33363c;
+  --acc: #7b3fa8;
+  --acc-solid-hover: #7a43a3;
+  --acc-solid-pressed: #6c3a92;
+  --ok: #12733a;
+  --bad: #b8352f;
+  --warn: #a8420a;
+  --info: #0369a1;
+  --scrim: rgba(16, 18, 24, .28);
+  --shadow-pop: 0 12px 32px rgba(16, 18, 24, .14);
+  --shadow-side: rgba(16, 18, 24, .14);
+  --scroll-thumb: #d3d5da;
+  --skel-hi: #f2f3f5;
+  color-scheme: light;
+}

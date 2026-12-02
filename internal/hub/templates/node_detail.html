@@ -1,0 +1,78 @@
+{{define "content"}}
+<div class="page-header">
+  <h2>{{.Node.Name}}</h2>
+  <div style="display:flex;gap:0.5rem;">
+    <a href="/nodes" class="btn btn-ghost btn-sm">← Back</a>
+    {{if .NodeConfigurable}}<a href="/nodes/{{.Node.ID}}/config" class="btn btn-ghost btn-sm">⚙ Config</a>{{end}}
+  </div>
+</div>
+
+<form hx-post="/nodes/{{.Node.ID}}/rename" hx-target="main" hx-swap="innerHTML" style="margin-bottom:1rem;display:flex;gap:0.5rem;align-items:center;">
+  <input type="text" name="name" class="input" value="{{.Node.Name}}" style="max-width:250px;">
+  <button type="submit" class="btn btn-sm" style="background:var(--surface);border:1px solid var(--border);">Rename</button>
+</form>
+
+<div class="card" style="margin-bottom:1.5rem;">
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;">
+    <div>
+      <div style="font-size:0.75rem;color:var(--text-muted);">Status</div>
+      <div style="margin-top:0.25rem;">
+        <span class="dot {{if eq .Node.Status "online"}}dot-green{{else}}dot-gray{{end}}"></span>
+        {{.Node.Status}}
+      </div>
+    </div>
+    <div>
+      <div style="font-size:0.75rem;color:var(--text-muted);">ID</div>
+      <div style="font-family:monospace;font-size:0.8rem;margin-top:0.25rem;">{{.Node.ID}}</div>
+    </div>
+    <div>
+      <div style="font-size:0.75rem;color:var(--text-muted);">Platform</div>
+      <div style="margin-top:0.25rem;">{{.Node.Platform}}/{{.Node.Arch}}</div>
+    </div>
+    <div>
+      <div style="font-size:0.75rem;color:var(--text-muted);">Version</div>
+      <div style="margin-top:0.25rem;">{{.Node.Version}}</div>
+    </div>
+    <div>
+      <div style="font-size:0.75rem;color:var(--text-muted);">Provider</div>
+      <div style="margin-top:0.25rem;">{{.Node.Provider}}</div>
+    </div>
+    <div>
+      <div style="font-size:0.75rem;color:var(--text-muted);">Model</div>
+      <div style="margin-top:0.25rem;">{{.Node.Model}}</div>
+    </div>
+    <div>
+      <div style="font-size:0.75rem;color:var(--text-muted);">Tools</div>
+      <div style="margin-top:0.25rem;">{{.Node.Tools}}</div>
+    </div>
+    <div>
+      <div style="font-size:0.75rem;color:var(--text-muted);">MCP Tools</div>
+      <div style="margin-top:0.25rem;">{{.Node.MCP}}</div>
+    </div>
+    <div>
+      <div style="font-size:0.75rem;color:var(--text-muted);">Last Seen</div>
+      <div style="margin-top:0.25rem;">{{.Node.LastSeen}}</div>
+    </div>
+  </div>
+</div>
+
+<p class="empty" style="margin-bottom:1.5rem;">This page shows what the worker reported when it connected. Its machine details and live figures appear in the full dashboard, which this build of muxd does not include.</p>
+
+<h3 class="section-title">Sessions</h3>
+{{if .Sessions2}}
+<div class="card-grid" style="grid-template-columns:1fr;">
+  {{range .Sessions2}}
+  <div class="card">
+    <div class="title">{{.Title}}</div>
+    <div class="footer">
+      <span>${{printf "%.4f" .Cost}}</span>
+      <span>{{printf "%.1f" .Tokens}}k · {{.Messages}} msg</span>
+      <span>{{.TimeAgo}}</span>
+    </div>
+  </div>
+  {{end}}
+</div>
+{{else}}
+<div class="empty">No sessions on this worker</div>
+{{end}}
+{{end}}

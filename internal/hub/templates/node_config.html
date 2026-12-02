@@ -1,0 +1,160 @@
+{{define "content"}}
+<div class="page-header">
+  <h2>{{.NodeName}} Config</h2>
+  <a href="/nodes/{{.NodeID}}" class="btn btn-ghost">← Back to worker</a>
+</div>
+
+{{if .Error}}
+<div class="card" style="border-color:var(--error)">
+  <p style="color:var(--error)">{{.Error}}</p>
+</div>
+{{else if .NodeConfig}}
+{{if .Saved}}
+<div class="card" style="border-color:var(--ok);margin-bottom:1rem;">
+  <p style="color:var(--ok);">✓ Config saved successfully</p>
+</div>
+{{end}}
+<form hx-post="/nodes/{{.NodeID}}/config" hx-target="main" hx-swap="innerHTML">
+<div class="card">
+  <h3 class="section-title">Provider & Model</h3>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+    <div class="form-group">
+      <label>Provider <span style="font-size:0.7rem;color:var(--text-muted);">(auto-detected from model)</span></label>
+      <input type="text" class="input" value="{{index .NodeConfig "provider"}}" disabled style="opacity:0.6;">
+    </div>
+    <div class="form-group">
+      <label>Model</label>
+      <input type="text" name="model" class="input" value="{{index .NodeConfig "model"}}">
+    </div>
+  </div>
+
+  <h3 class="section-title" style="margin-top:1.5rem;">API Keys</h3>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+    <div class="form-group">
+      <label>ZAI API Key</label>
+      <div style="position:relative;">
+        <input type="password" name="zai_api_key" class="input secret-field" placeholder="{{if index .NodeConfig "zai_api_key"}}Saved{{end}}" style="padding-right:2.5rem;">
+        <button type="button" class="eye-btn">👁</button>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Fireworks API Key</label>
+      <div style="position:relative;">
+        <input type="password" name="fireworks_api_key" class="input secret-field" placeholder="{{if index .NodeConfig "fireworks_api_key"}}Saved{{end}}" style="padding-right:2.5rem;">
+        <button type="button" class="eye-btn">👁</button>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Anthropic API Key</label>
+      <div style="position:relative;">
+        <input type="password" name="anthropic_api_key" class="input secret-field" placeholder="{{if index .NodeConfig "anthropic_api_key"}}Saved{{end}}" style="padding-right:2.5rem;">
+        <button type="button" class="eye-btn">👁</button>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>OpenAI API Key</label>
+      <div style="position:relative;">
+        <input type="password" name="openai_api_key" class="input secret-field" placeholder="{{if index .NodeConfig "openai_api_key"}}Saved{{end}}" style="padding-right:2.5rem;">
+        <button type="button" class="eye-btn">👁</button>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Google API Key</label>
+      <div style="position:relative;">
+        <input type="password" name="google_api_key" class="input secret-field" placeholder="{{if index .NodeConfig "google_api_key"}}Saved{{end}}" style="padding-right:2.5rem;">
+        <button type="button" class="eye-btn">👁</button>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Grok API Key</label>
+      <div style="position:relative;">
+        <input type="password" name="grok_api_key" class="input secret-field" placeholder="{{if index .NodeConfig "grok_api_key"}}Saved{{end}}" style="padding-right:2.5rem;">
+        <button type="button" class="eye-btn">👁</button>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Mistral API Key</label>
+      <div style="position:relative;">
+        <input type="password" name="mistral_api_key" class="input secret-field" placeholder="{{if index .NodeConfig "mistral_api_key"}}Saved{{end}}" style="padding-right:2.5rem;">
+        <button type="button" class="eye-btn">👁</button>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>DeepInfra API Key</label>
+      <div style="position:relative;">
+        <input type="password" name="deepinfra_api_key" class="input secret-field" placeholder="{{if index .NodeConfig "deepinfra_api_key"}}Saved{{end}}" style="padding-right:2.5rem;">
+        <button type="button" class="eye-btn">👁</button>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="section-title" style="margin-top:1.5rem;">Worker</h3>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+    <div class="form-group">
+      <label>Bind Address</label>
+      <input type="text" name="daemon_bind_address" class="input" value="{{index .NodeConfig "daemon_bind_address"}}">
+    </div>
+    <div class="form-group">
+      <label>Ollama URL</label>
+      <input type="text" name="ollama_url" class="input" value="{{index .NodeConfig "ollama_url"}}" placeholder="http://localhost:11434">
+    </div>
+  </div>
+
+  <h3 class="section-title" style="margin-top:1.5rem;">Integrations</h3>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+    <div class="form-group">
+      <label>Brave API Key (web search)</label>
+      <div style="position:relative;">
+        <input type="password" name="brave_api_key" class="input secret-field" placeholder="{{if index .NodeConfig "brave_api_key"}}Saved{{end}}" style="padding-right:2.5rem;">
+        <button type="button" class="eye-btn">👁</button>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Textbelt API Key (SMS)</label>
+      <div style="position:relative;">
+        <input type="password" name="textbelt_api_key" class="input secret-field" placeholder="{{if index .NodeConfig "textbelt_api_key"}}Saved{{end}}" style="padding-right:2.5rem;">
+        <button type="button" class="eye-btn">👁</button>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:1rem;">
+    <button type="submit" class="btn btn-primary">Save Changes</button>
+    <span class="hint" style="margin-left:0.5rem;">Leave password fields empty to keep current values</span>
+  </div>
+</div>
+</form>
+
+<script>
+function toggleSecret(btn) {
+  var input = btn.previousElementSibling;
+  if (input.type === 'password') {
+    input.type = 'text';
+    btn.textContent = '🔒';
+  } else {
+    input.type = 'password';
+    btn.textContent = '👁';
+  }
+}
+document.querySelectorAll('.eye-btn').forEach(function (btn) {
+  btn.addEventListener('click', function () { toggleSecret(btn); });
+});
+</script>
+
+<style>
+.eye-btn {
+  position: absolute;
+  right: 0.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  padding: 0.25rem;
+  opacity: 0.5;
+}
+.eye-btn:hover { opacity: 1; }
+</style>
+{{end}}
+{{end}}

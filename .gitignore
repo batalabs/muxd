@@ -1,0 +1,83 @@
+# Binaries
+*.exe
+*.exe~
+
+# Build output
+dist/
+
+# IDE
+.idea/
+.vscode/
+
+# Xcode user data
+xcuserdata/
+*.xcuserstate
+
+# Xcode config with secrets
+MuxdMobile/**/Config.xcconfig
+MuxdMobile/**/.sentryclirc
+
+# Xcode and iOS build output, signing files and local state
+MuxdMobile/**/build/
+MuxdMobile/**/DerivedData/
+MuxdMobile/**/.build/
+MuxdMobile/**/.swiftpm/
+MuxdMobile/**/*.xcarchive
+MuxdMobile/**/*.ipa
+MuxdMobile/**/*.dSYM
+MuxdMobile/**/*.dSYM.zip
+MuxdMobile/**/*.mobileprovision
+MuxdMobile/**/*.p12
+MuxdMobile/**/*.cer
+MuxdMobile/**/*.xcresult
+MuxdMobile/**/xcshareddata/xcschemes/*.xcscheme.orig
+MuxdMobile/**/*.xcodeproj/project.xcworkspace/xcuserdata/
+MuxdMobile/**/fastlane/report.xml
+MuxdMobile/**/fastlane/Preview.html
+MuxdMobile/**/fastlane/screenshots/
+MuxdMobile/**/fastlane/test_output/
+MuxdMobile/**/AuthKey_*.p8
+
+# Claude Code
+.claude/
+CLAUDE.md
+SPEC.md
+
+# Config (contains API keys)
+config.json
+
+# Logs and temp files
+*.log
+*.out
+logs/
+coverage*.html
+coverage*.out
+
+# Design specs and implementation plans (local only)
+docs/specs/
+docs/plans/
+docs/superpowers/
+
+# Firecrawl
+.firecrawl/
+
+# muxd project data
+/.muxd/
+todo.md
+.DS_Store
+
+# Git worktrees
+.worktrees/
+
+# One-off scripts
+check_*.ps1
+$null
+
+# Web build artifacts
+web/tsconfig.tsbuildinfo
+web/node_modules/
+web/dist/
+
+.superpowers/
+/internal/hub/static/react/app.js
+/scripts/qa/__pycache__/

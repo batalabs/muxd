@@ -1,0 +1,36 @@
+// Copyright (c) 2026 muxd.sh by Bata Labs
+// SPDX-License-Identifier: MIT
+
+package config
+
+import (
+	"fmt"
+	"os"
+	"testing"
+
+	"github.com/zalando/go-keyring"
+)
+
+// TestMain points every user profile directory at a temporary one and mocks
+// the OS keyring, so tests never read or change the developer's preferences,
+// saved models or credentials.
+func TestMain(m *testing.M) {
+	os.Exit(runIsolated(m))
+}
+
+func runIsolated(m *testing.M) int {
+	home, err := os.MkdirTemp("", "muxd-config-test-home-")
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "creating test home:", err)
+		return 1
+	}
+	defer os.RemoveAll(home)
+	for _, key := range []string{"HOME", "USERPROFILE", "APPDATA", "LOCALAPPDATA"} {
+		if err := os.Setenv(key, home); err != nil {
+			fmt.Fprintf(os.Stderr, "setting %s: %v\n", key, err)
+			return 1
+		}
+	}
+	keyring.MockInit()
+	return m.Run()
+}

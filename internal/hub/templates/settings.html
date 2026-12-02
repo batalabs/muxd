@@ -1,0 +1,63 @@
+{{define "content"}}
+<div class="page-header">
+  <h2>Settings</h2>
+</div>
+
+{{with .Network}}
+<div class="card">
+  <h3 class="section-title">Network</h3>
+  {{if .Notice}}<p class="c-notice c-notice--ok">{{.Notice}}</p>{{end}}
+  {{if .Warning}}<p class="c-notice c-notice--bad">{{.Warning}}</p>{{end}}
+  {{if .Failed}}<p class="c-notice c-notice--bad">{{.Failed}}</p>{{end}}
+  <dl class="c-kv">
+    <dt>Public address</dt><dd>{{.PublicOrigin}}</dd>
+    <dt>Listen address</dt><dd>{{.Listen}}</dd>
+    <dt>TLS mode</dt><dd>{{.ModeLabel}} ({{.Mode}})</dd>
+    {{if .Fingerprint}}
+    <dt>Certificate</dt><dd>{{.Subject}}, issued by {{.Issuer}}</dd>
+    <dt>Covers</dt><dd>{{range $i, $s := .SANs}}{{if $i}}, {{end}}{{$s}}{{end}}</dd>
+    <dt>Expires</dt><dd>{{.Expires}}</dd>
+    <dt>Fingerprint (SHA-256)</dt><dd><code>{{.Fingerprint}}</code></dd>
+    {{end}}
+    <dt>Worker on this machine</dt><dd>{{.LocalWorker}}{{if .LocalWorkspace}} ({{.LocalWorkspace}}){{end}}</dd>
+  </dl>
+  {{if .Fingerprint}}<p class="muted">Devices compare this fingerprint when they first connect (<code>muxd setup {{.PublicOrigin}}</code>).</p>{{end}}
+  <h4>Connect your terminal</h4>
+  <p class="muted">Run this on a new computer, or run <code>muxd</code>, choose Connect to a Hub and paste the connect code:</p>
+  <pre class="connect-code">{{.ConnectCommand}}</pre>
+  <pre class="connect-code">{{.ConnectCode}}</pre>
+  {{if .CADownload}}<p><a href="/network/ca.pem" download>Download the CA certificate</a> to install on devices (public certificate only).</p>{{end}}
+  {{if .Fingerprint}}
+  <form method="post" action="/settings/network/renew"><button class="btn btn-sm" type="submit">Renew certificate now</button></form>
+  {{end}}
+</div>
+
+<div class="card">
+  <h3 class="section-title">Change network settings</h3>
+  <p class="muted">Changes are saved to {{.ConfigPath}} and apply when the Hub restarts.</p>
+  {{if .Overridden}}<p class="c-notice c-notice--bad">These environment variables override the file on the Hub's computer: {{range $i, $n := .Overridden}}{{if $i}}, {{end}}{{$n}}{{end}}.</p>{{end}}
+  <form method="post" action="/settings/network">
+    <div class="field"><label class="field-label" for="tls_mode">TLS mode</label>
+      <select class="select" id="tls_mode" name="tls_mode">{{$mode := .Mode}}{{range .Modes}}<option value="{{.Value}}"{{if eq .Value $mode}} selected{{end}}>{{.Label}}</option>{{end}}</select></div>
+    <div class="field"><label class="field-label" for="public_origin">Public address</label>
+      <input class="input" id="public_origin" name="public_origin" value="{{.PublicOrigin}}" required></div>
+    <div class="field"><label class="field-label" for="listen">Listen address</label>
+      <input class="input" id="listen" name="listen" value="{{.Listen}}"></div>
+    <div class="field"><label class="field-label" for="addresses">Other names or IPs (built-in certificate)</label>
+      <input class="input" id="addresses" name="addresses" value="{{.Addresses}}"></div>
+    <div class="field"><label class="field-label" for="cert_file">Certificate file (files mode)</label>
+      <input class="input" id="cert_file" name="cert_file" value="{{.CertFile}}"></div>
+    <div class="field"><label class="field-label" for="key_file">Key file (files mode)</label>
+      <input class="input" id="key_file" name="key_file" value="{{.KeyFile}}"></div>
+    <p class="muted">Changing the address or the certificate makes devices confirm the Hub's fingerprint again. Plain HTTP sends everything unencrypted; use it only on a VPN.</p>
+    <button class="btn btn-primary" type="submit">Save for next restart</button>
+  </form>
+</div>
+{{end}}
+
+<div class="card">
+  <h3 class="section-title">Agent channels</h3>
+  <p class="muted">Slack credentials and channels are set on each agent. Email and SMS channels are planned.</p>
+  <p><a href="/workers">Open agents</a></p>
+</div>
+{{end}}

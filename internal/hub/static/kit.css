@@ -1,0 +1,328 @@
+/* Kit styles for React Aria Components and layout primitives, from the Cove kit.
+   Class names are prefixed c-. RAC state comes from data attributes. */
+
+/* ------------------------------------------------------------ text */
+.c-h1 { font-size: 15px; font-weight: 600; color: var(--t0); letter-spacing: -0.005em; }
+.c-h2 { font-size: 13px; font-weight: 600; color: var(--t0); }
+.c-label { color: var(--t4); font-size: 11px; text-transform: uppercase; letter-spacing: .05em; font-weight: 500; }
+.c-sub { color: var(--t3); }
+.c-mono { font-family: var(--mono); font-size: 12px; }
+.c-code { font-family: var(--mono); font-size: 11.5px; color: var(--t3); }
+.c-link { color: var(--t2); cursor: pointer; }
+.c-link[data-hovered], .c-link:hover { color: var(--t1); }
+
+/* ------------------------------------------------------------ page */
+.c-page { display: flex; flex-direction: column; min-height: 100%; min-width: 0; }
+.c-pagebar {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 12px 24px; min-height: 53px; border-bottom: 1px solid var(--line);
+  position: sticky; top: 0; z-index: 5; background: var(--bg);
+}
+.c-pagebar .c-count { color: var(--t3); }
+.c-pagebar .c-spacer { flex: 1; }
+.c-body { padding: 20px 24px 40px; min-width: 0; }
+.c-toolbar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 10px 24px; border-bottom: 1px solid var(--line); }
+.c-toolbar .c-spacer { flex: 1; }
+
+/* ------------------------------------------------------------ dots / status */
+.c-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; display: inline-block; }
+.c-status { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--t3); white-space: nowrap; }
+.c-status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
+.c-status--ok { color: var(--ok); }
+.c-status--bad { color: var(--bad); }
+.c-status--warn { color: var(--warn); }
+.c-status--acc { color: var(--acc); }
+.c-status--info { color: var(--info); }
+.c-status--muted { color: var(--t3); }
+.c-status--muted::before { background: transparent; border: 1.5px solid currentColor; width: 7px; height: 7px; box-sizing: border-box; }
+
+/* ------------------------------------------------------------ buttons */
+.c-btn {
+  font-size: 13px; line-height: 1;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 30px; padding: 0 12px; border-radius: var(--r);
+  border: 1px solid var(--ctl-line); background: var(--sel); color: var(--t1);
+  font-weight: 500; cursor: default; white-space: nowrap; outline: none;
+  transition: background .12s, border-color .12s;
+}
+.c-btn[data-hovered] { background: var(--ctl-hover); }
+.c-btn[data-pressed] { background: var(--ctl-press); }
+.c-btn[data-focus-visible] { outline: 2px solid var(--acc); outline-offset: 1px; }
+.c-btn[data-disabled] { opacity: .45; }
+.c-btn--sm { height: 26px; padding: 0 9px; font-size: 12px; }
+.c-btn--icon { width: 30px; padding: 0; }
+.c-btn--sm.c-btn--icon { width: 26px; }
+.c-btn--primary { background: var(--acc-solid); border-color: var(--acc-solid); color: var(--acc-ink); }
+.c-btn--primary[data-hovered] { background: var(--acc-solid-hover); border-color: var(--acc-solid-hover); }
+.c-btn--primary[data-pressed] { background: var(--acc-solid-pressed); }
+.c-btn--primary[data-disabled] { background: var(--sel); border-color: var(--ctl-line); color: var(--t3); opacity: 1; }
+.c-btn--ghost { background: transparent; border-color: transparent; color: var(--t2); }
+.c-btn--ghost[data-hovered] { background: var(--sel); color: var(--t1); }
+.c-btn--danger { color: var(--bad); }
+.c-btn--danger[data-hovered] { background: color-mix(in srgb, var(--bad) 14%, var(--sel)); }
+
+/* ------------------------------------------------------------ chips (ToggleButton / ToggleButtonGroup) */
+.c-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.c-chip {
+  display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px;
+  border: 1px solid var(--line); border-radius: 999px; background: transparent;
+  color: var(--t2); font-size: 12.5px; cursor: default; outline: none; white-space: nowrap;
+}
+.c-chip[data-hovered] { color: var(--t1); border-color: var(--ctl-line); }
+.c-chip[data-selected] { background: var(--sel); color: var(--t0); border-color: var(--sel-line); }
+.c-chip[data-focus-visible] { outline: 2px solid var(--acc); outline-offset: 1px; }
+.c-chip .c-n { color: var(--t4); font-variant-numeric: tabular-nums; }
+.c-chip[data-selected] .c-n { color: var(--t3); }
+/* Touch screens and phones: filter chips and select chips get a larger tap target. */
+@media (hover: none), (max-width: 640px) {
+  .c-chip, .c-select-btn { height: auto; min-height: 32px; }
+}
+
+/* Segmented control (Tabs used as segments) */
+.c-tabs-list { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--line); border-radius: var(--r); }
+.c-tab { padding: 4px 12px; border: 0; background: transparent; font: inherit; border-radius: 5px; color: var(--t2); cursor: default; outline: none; font-size: 12.5px; }
+.c-tab[data-hovered] { color: var(--t1); }
+.c-tab[data-selected], .c-tab[aria-pressed="true"] { background: var(--sel); color: var(--t0); }
+.c-tab[data-focus-visible] { outline: 2px solid var(--acc); }
+
+/* ------------------------------------------------------------ fields */
+.c-search {
+  display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 8px 0 10px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--r);
+  color: var(--t3); width: 260px; max-width: 100%;
+}
+.c-search[data-focus-within] { border-color: var(--focus-line); }
+.c-search input { flex: 1; min-width: 0; background: none; border: 0; outline: none; color: var(--t1); font-size: 13px; }
+.c-search input::placeholder { color: var(--t-ph); }
+.c-search input::-webkit-search-cancel-button { display: none; }
+.c-search .c-clear { background: none; border: 0; color: var(--t3); padding: 0 2px; cursor: default; display: flex; }
+.c-search[data-empty] .c-clear { display: none; }
+.c-search--lg { height: 40px; width: 100%; font-size: 14px; padding: 0 12px; }
+.c-search--lg input { font-size: 14px; }
+
+.c-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.c-field > .c-flabel { color: var(--t2); font-size: 12px; font-weight: 500; }
+.c-field .c-fdesc { color: var(--t3); font-size: 12px; }
+.c-input {
+  height: 30px; padding: 0 10px; background: var(--panel); border: 1px solid var(--line);
+  border-radius: var(--r); color: var(--t1); outline: none; min-width: 0;
+}
+.c-input[data-focused], .c-input:focus { border-color: var(--focus-line); }
+.c-input::placeholder { color: var(--t-ph); }
+textarea.c-input { height: auto; padding: 8px 10px; resize: vertical; line-height: 1.5; }
+.c-numgroup { display: flex; }
+.c-numgroup .c-input { width: 90px; border-radius: var(--r) 0 0 var(--r); }
+.c-numgroup .c-btn { border-radius: 0; height: 30px; width: 26px; padding: 0; border-left: 0; }
+.c-numgroup .c-btn:last-child { border-radius: 0 var(--r) var(--r) 0; }
+
+kbd.c-kbd, .c-kbd {
+  font-family: var(--font); font-size: 11px; line-height: 16px; min-width: 18px; text-align: center;
+  border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; color: var(--t3); background: var(--bg);
+}
+
+/* Switch */
+.c-switch { display: inline-flex; align-items: center; gap: 10px; color: var(--t1); cursor: default; outline: none; }
+.c-switch .c-track { width: 30px; height: 18px; border-radius: 999px; background: var(--track); position: relative; transition: background .15s; flex: none; }
+.c-switch .c-track::after { content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--acc-ink); box-shadow: 0 1px 2px var(--shadow-side); transition: transform .15s; }
+.c-switch[data-selected] .c-track { background: var(--acc-solid); }
+.c-switch[data-selected] .c-track::after { transform: translateX(12px); background: var(--acc-ink); }
+.c-switch[data-focus-visible] .c-track { outline: 2px solid var(--acc); outline-offset: 2px; }
+
+/* Select (renders as a chip button) */
+.c-select-btn {
+  display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 8px 0 10px;
+  border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--t2);
+  font-size: 12.5px; cursor: default; outline: none; white-space: nowrap;
+}
+.c-select-btn[data-hovered], .c-select-btn[data-pressed] { color: var(--t1); border-color: var(--ctl-line); }
+.c-select-btn[data-focus-visible] { outline: 2px solid var(--acc); outline-offset: 1px; }
+.c-select-btn .c-sel-label { color: var(--t3); }
+.c-select-btn.c-active { color: var(--t0); background: var(--sel); border-color: var(--sel-line); }
+
+/* Popover + ListBox + Menu */
+.c-popover {
+  background: var(--raised); border: 1px solid var(--ctl-line); border-radius: 9px;
+  box-shadow: var(--shadow-pop); padding: 4px; min-width: 180px; max-height: 360px; overflow: auto; outline: none;
+}
+.c-popover--field { width: var(--trigger-width); }
+.c-popover[data-entering] { animation: cove-fade-in .12s ease-out; }
+.c-listbox, .c-menu { outline: none; display: flex; flex-direction: column; gap: 1px; }
+.c-option, .c-menuitem {
+  display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 5px; color: var(--t1);
+  cursor: default; outline: none; font-size: 13px;
+}
+.c-option[data-focused], .c-menuitem[data-focused] { background: var(--sel); }
+.c-option .c-check { margin-left: auto; color: var(--acc); visibility: hidden; display: flex; }
+.c-option[data-selected] .c-check { visibility: visible; }
+.c-menuitem--danger { color: var(--bad); }
+
+/* Tooltip */
+.c-tooltip {
+  background: var(--raised); border: 1px solid var(--ctl-line); color: var(--t1); font-size: 12px;
+  padding: 4px 8px; border-radius: 6px; box-shadow: 0 6px 18px var(--shadow-side);
+}
+
+/* ------------------------------------------------------------ cards / strips */
+.c-card { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 16px; min-width: 0; }
+.c-card + .c-card { margin-top: 14px; }
+.c-card-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.c-card-h h2, .c-card-h h3 { font-size: 12px; color: var(--t2); font-weight: 500; }
+/* Tiles wrap onto more rows when narrow. Each tile draws its right and bottom divider; the strip clips the ones on its outer edge. */
+.c-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+.c-strip > div { padding: 12px 16px; min-width: 0; box-shadow: 1px 0 0 var(--line), 0 1px 0 var(--line); }
+.c-strip .c-v { font-size: 20px; font-weight: 600; color: var(--t0); font-variant-numeric: tabular-nums; line-height: 1.3; }
+.c-strip .c-v small { font-size: 12px; font-weight: 500; color: var(--t3); margin-left: 6px; }
+.c-strip .c-l { color: var(--t3); font-size: 12px; margin-top: 2px; }
+.c-kv { display: grid; grid-template-columns: 110px 1fr; row-gap: 8px; column-gap: 8px; color: var(--t2); }
+.c-kv > :nth-child(even) { color: var(--t1); font-weight: 500; min-width: 0; overflow-wrap: anywhere; }
+.c-li { display: flex; justify-content: space-between; gap: 8px; padding: 5px 0; color: var(--t2); }
+.c-li b { color: var(--t1); font-weight: 500; font-variant-numeric: tabular-nums; }
+.c-empty { color: var(--t3); line-height: 1.5; }
+.c-empty--box { border: 1px dashed var(--line); border-radius: 8px; padding: 12px; }
+.c-error { display: flex; align-items: center; gap: 10px; color: var(--bad); padding: 10px 0; }
+
+/* ------------------------------------------------------------ bars (Meter) */
+.c-meter { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--t3); min-width: 0; }
+.c-meter .c-mtrack { flex: 1; height: 4px; background: var(--sel); border-radius: 2px; overflow: hidden; display: flex; min-width: 40px; }
+.c-meter .c-mtrack > span { height: 100%; }
+.c-meter .c-mval { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.c-seg .c-strack { height: 8px; border-radius: 4px; display: flex; overflow: hidden; background: var(--sel); gap: 2px; }
+.c-seg .c-strack > span { height: 100%; }
+.c-legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px; color: var(--t2); font-size: 12px; }
+.c-legend span { display: inline-flex; gap: 6px; align-items: center; }
+.c-legend b { color: var(--t1); font-weight: 500; font-variant-numeric: tabular-nums; }
+.c-progress .c-ptrack { height: 6px; border-radius: 3px; background: var(--sel); overflow: hidden; }
+.c-progress .c-ptrack > span { display: block; height: 100%; background: var(--acc-solid); transition: width .3s; }
+
+/* ------------------------------------------------------------ lists (GridList) */
+.c-list { outline: none; display: flex; flex-direction: column; min-width: 0; }
+.c-list-head {
+  display: grid; gap: 14px; padding: 8px 24px; border-bottom: 1px solid var(--line);
+  color: var(--t4); font-size: 11px; position: sticky; top: 53px; background: var(--bg); z-index: 4;
+}
+.c-row {
+  display: grid; gap: 14px; padding: 11px 24px; border-bottom: 1px solid var(--line2);
+  align-items: start; cursor: default; outline: none; min-width: 0; position: relative;
+}
+.c-row[data-hovered] { background: var(--hover); }
+.c-row[data-selected], .c-row.c-row--current { background: var(--sel); box-shadow: inset 2px 0 var(--acc); }
+.c-row[data-focus-visible] { box-shadow: inset 2px 0 var(--acc), inset 0 0 0 1px var(--sel-line); }
+.c-row .c-dot { margin-top: 5px; }
+.c-row .c-p { color: var(--t1); font-weight: 500; line-height: 1.4; overflow-wrap: anywhere; }
+.c-row .c-r { color: var(--t2); line-height: 1.45; margin-top: 3px; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.c-row .c-r--2 { -webkit-line-clamp: 2; }
+.c-row .c-m { color: var(--t4); font-size: 12px; margin-top: 4px; overflow-wrap: anywhere; }
+.c-row .c-num { text-align: right; color: var(--t2); font-variant-numeric: tabular-nums; }
+.c-row .c-when { color: var(--t4); font-size: 12px; white-space: nowrap; text-align: right; }
+.c-loadmore { padding: 12px 24px; display: flex; justify-content: center; }
+
+/* Plain (non-interactive) rows inside cards */
+.c-prow { display: grid; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line2); align-items: start; min-width: 0; }
+.c-prow:first-child { border-top: 0; padding-top: 2px; }
+
+/* ------------------------------------------------------------ table (RAC Table) */
+.c-table { width: 100%; border-collapse: collapse; outline: none; }
+.c-table th { text-align: left; color: var(--t4); font-size: 11px; font-weight: 500; padding: 8px 12px; border-bottom: 1px solid var(--line); outline: none; white-space: nowrap; }
+.c-table td { padding: 9px 12px; border-bottom: 1px solid var(--line2); vertical-align: top; outline: none; min-width: 0; }
+.c-table tr[data-hovered] td { background: var(--hover); }
+.c-table tr[data-focus-visible] td { box-shadow: inset 0 1px 0 var(--sel-line), inset 0 -1px 0 var(--sel-line); }
+.c-table td.c-n, .c-table th.c-n { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ------------------------------------------------------------ tags (TagGroup) */
+.c-tags { display: flex; gap: 6px; flex-wrap: wrap; outline: none; }
+.c-tag {
+  display: inline-flex; align-items: center; gap: 4px; background: var(--sel); color: var(--t2);
+  border-radius: var(--r-sm); padding: 2px 7px; font-size: 12px; outline: none; cursor: default;
+}
+.c-tag[data-focus-visible] { outline: 2px solid var(--acc); }
+.c-tag button { background: none; border: 0; color: var(--t3); padding: 0; display: flex; cursor: default; }
+.c-tag button[data-hovered] { color: var(--t1); }
+
+/* ------------------------------------------------------------ disclosure */
+.c-disclosure { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; min-width: 0; }
+.c-disclosure + .c-disclosure { margin-top: 14px; }
+.c-disclosure-h { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: var(--panel); flex-wrap: wrap; }
+.c-disclosure-h > button { background: none; border: 0; color: var(--t3); padding: 0; display: flex; cursor: default; outline: none; transition: transform .15s; }
+.c-disclosure[data-expanded] .c-disclosure-h > button { transform: rotate(90deg); }
+.c-disclosure-h > button[data-focus-visible] { outline: 2px solid var(--acc); }
+.c-disclosure[data-expanded] .c-disclosure-h { border-bottom: 1px solid var(--line); }
+.c-badge { font-size: 11px; border: 1px solid var(--line); border-radius: var(--r-sm); padding: 1px 6px; color: var(--t2); white-space: nowrap; }
+
+/* ------------------------------------------------------------ overlays */
+.c-overlay {
+  position: fixed; inset: 0; z-index: 100; background: var(--scrim);
+  display: flex; justify-content: flex-end;
+}
+.c-overlay[data-entering] { animation: cove-overlay-in .15s ease-out; }
+.c-overlay--center { justify-content: center; align-items: center; }
+.c-drawer {
+  height: 100%; background: var(--panel); border-left: 1px solid var(--line); overflow: auto; outline: none;
+  box-shadow: -12px 0 40px var(--shadow-side); max-width: 100vw;
+}
+.c-drawer[data-entering] { animation: cove-slide-in .18s ease-out; }
+.c-dialog-modal { background: var(--raised); border: 1px solid var(--ctl-line); border-radius: 12px; width: min(420px, calc(100vw - 32px)); box-shadow: 0 24px 60px var(--shadow-side); outline: none; }
+.c-dialog { padding: 18px 20px; outline: none; display: flex; flex-direction: column; gap: 10px; }
+.c-dialog h2 { font-size: 15px; font-weight: 600; color: var(--t0); }
+.c-dialog p { color: var(--t2); line-height: 1.5; }
+.c-dialog .c-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+
+/* Toasts (UNSTABLE_ToastRegion) */
+.c-toasts { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 200; display: flex; flex-direction: column-reverse; gap: 8px; outline: none; }
+.c-toast {
+  display: flex; align-items: center; gap: 12px; min-width: 280px; max-width: min(520px, calc(100vw - 32px));
+  background: var(--raised); border: 1px solid var(--ctl-line); border-radius: 9px; padding: 8px 8px 8px 14px;
+  box-shadow: var(--shadow-pop); color: var(--t1); outline: none; animation: cove-fade-in .15s ease-out;
+}
+.c-toast .c-toast-body { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.c-toast--ok { box-shadow: inset 3px 0 var(--ok), var(--shadow-pop); }
+.c-toast--bad { box-shadow: inset 3px 0 var(--bad), var(--shadow-pop); }
+
+/* ------------------------------------------------------------ skeleton */
+.c-skel { display: flex; flex-direction: column; gap: 10px; padding: 16px 24px; }
+.c-skel > span {
+  height: 14px; border-radius: 4px;
+  background: linear-gradient(90deg, var(--line2) 0, var(--skel-hi) 40%, var(--line2) 80%) var(--line2);
+  background-size: 800px 100%; animation: cove-shimmer 1.4s linear infinite;
+}
+
+/* ------------------------------------------------------------ muxd additions */
+a.c-btn { text-decoration: none; }
+.c-link--acc { color: var(--acc); }
+.c-link--acc:hover { text-decoration: underline; }
+.c-fselect {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%;
+  height: 30px; padding: 0 8px 0 10px; background: var(--panel); border: 1px solid var(--line);
+  border-radius: var(--r); color: var(--t1); cursor: default; outline: none; text-align: left;
+}
+.c-fselect[data-hovered], .c-fselect[data-pressed] { border-color: var(--focus-line); }
+.c-fselect[data-focus-visible] { outline: 2px solid var(--acc); outline-offset: 1px; }
+.c-fselect .react-aria-SelectValue[data-placeholder] { color: var(--t3); }
+.c-fselect svg { color: var(--t3); }
+.c-option .c-odetail { color: var(--t3); font-size: 12px; }
+.c-option[data-disabled] { color: var(--t4); }
+.c-form { display: flex; flex-direction: column; gap: 16px; }
+.c-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 12px 14px; }
+.c-form-grid .c-wide { grid-column: 1 / -1; }
+.c-form-actions { display: flex; gap: 8px; align-items: center; }
+.c-notice { padding: 9px 12px; border-radius: 8px; border: 1px solid var(--line); color: var(--t1); line-height: 1.5; }
+.c-notice--ok { background: color-mix(in srgb, var(--ok) 9%, transparent); border-color: color-mix(in srgb, var(--ok) 28%, transparent); }
+.c-notice--warn { background: color-mix(in srgb, var(--warn) 9%, transparent); border-color: color-mix(in srgb, var(--warn) 32%, transparent); }
+.c-notice--bad { background: color-mix(in srgb, var(--bad) 9%, transparent); border-color: color-mix(in srgb, var(--bad) 28%, transparent); }
+.c-notice code, .c-empty code, .c-sub code, .c-card code { font-size: 11.5px; background: var(--sel); color: var(--code-t); border-radius: 4px; padding: 1px 5px; overflow-wrap: anywhere; }
+.c-live { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); display: inline-block; animation: cove-pulse 1.4s infinite; }
+
+/* ------------------------------------------------------------ phones */
+@media (max-width: 640px) {
+  .c-pagebar, .c-toolbar, .c-list-head, .c-row, .c-loadmore { padding-left: 16px; padding-right: 16px; }
+  .c-body { padding: 16px 16px 32px; }
+  .c-search { width: 100%; }
+  /* A search that wraps under the page title takes the whole line. */
+  .c-pagebar > form:has(.c-search) { flex: 1 1 100%; }
+  /* Wide tables scroll inside their own box, never the page. */
+  .c-table { display: block; overflow-x: auto; }
+}
+
+/* Field validation: React Aria marks the field data-invalid and shows FieldError. */
+.c-ferror { color: var(--bad); font-size: 12px; margin-top: 4px; }
+.c-field[data-invalid] .c-input, .c-field[data-invalid] .c-fselect { border-color: var(--bad); }

@@ -1,0 +1,13 @@
+{{define "content"}}
+<div class="login-wrap">
+  <div class="login-box">
+    <div class="brand">
+      <img src="/static/favicon-32x32.png" width="20" height="20" alt="">
+      <span>muxd hub</span>
+    </div>
+    <h1>Open the built-in Hub dashboard</h1>
+    {{if .Error}}<div class="notification notification-error" role="alert">{{.Error}}</div>{{end}}
+    <p>Run <code>muxd dashboard</code> on this computer to open this page signed in.</p>
+  </div>
+</div>
+{{end}}

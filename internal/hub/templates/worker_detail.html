@@ -1,0 +1,177 @@
+{{define "content"}}
+<div class="page-header">
+  <h2>{{.Worker.Name}}</h2>
+  <div style="display:flex;gap:0.5rem;">
+    <a href="/workers" class="btn btn-ghost btn-sm">Back</a>
+    <button class="btn btn-primary btn-sm" type="button" data-reveal="edit-form">Edit Agent</button>
+  </div>
+</div>
+
+<div class="card" style="margin-bottom:1.5rem;">
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;">
+    <div>
+      <div style="font-size:0.75rem;color:var(--text-muted);">Status</div>
+      <div style="margin-top:0.25rem;">
+        <span class="dot {{if eq .Worker.Status "working"}}dot-blue{{else if eq .Worker.Status "error"}}dot-red{{else}}dot-gray{{end}}"></span>
+        {{.Worker.Status}}
+      </div>
+    </div>
+    <div>
+      <div style="font-size:0.75rem;color:var(--text-muted);">Role</div>
+      <div style="margin-top:0.25rem;">{{.Worker.Role}}</div>
+    </div>
+    <div>
+      <div style="font-size:0.75rem;color:var(--text-muted);">Review Mode</div>
+      <div style="margin-top:0.25rem;">{{.Worker.ReviewMode}}</div>
+    </div>
+    <div>
+      <div style="font-size:0.75rem;color:var(--text-muted);">Channels</div>
+      <div style="margin-top:0.25rem;">{{.Worker.Channels}}</div>
+    </div>
+    <div>
+      <div style="font-size:0.75rem;color:var(--text-muted);">Worker</div>
+      <div style="margin-top:0.25rem;">{{if .Worker.NodeName}}{{.Worker.NodeName}}{{else}}First available{{end}}</div>
+    </div>
+    <div>
+      <div style="font-size:0.75rem;color:var(--text-muted);">ID</div>
+      <div style="font-family:monospace;font-size:0.8rem;margin-top:0.25rem;">{{.Worker.ID}}</div>
+    </div>
+    <div>
+      <div style="font-size:0.75rem;color:var(--text-muted);">Created</div>
+      <div style="margin-top:0.25rem;">{{.Worker.CreatedAt}}</div>
+    </div>
+  </div>
+</div>
+
+<div id="edit-form" style="display:none;margin-bottom:1.5rem;">
+  <div class="card">
+    <h3 class="section-title">Edit Agent</h3>
+    <form hx-post="/workers/{{.Worker.ID}}/edit" hx-target="main" hx-swap="innerHTML">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+        <div class="form-group">
+          <label>Name</label>
+          <input type="text" name="name" class="input" value="{{.Worker.Name}}" required>
+        </div>
+        <div class="form-group">
+          <label>Role</label>
+          <input type="text" name="role" class="input" value="{{.Worker.Role}}">
+        </div>
+        <div class="form-group" style="grid-column:1/-1;">
+          <label>Persona</label>
+          <textarea name="persona" class="textarea">{{.Worker.Persona}}</textarea>
+        </div>
+        <div class="form-group">
+          <label>Review Mode</label>
+          <select name="review_mode" class="select">
+            <option value="auto" {{if eq .Worker.ReviewMode "auto"}}selected{{end}}>Auto</option>
+            <option value="review_first" {{if eq .Worker.ReviewMode "review_first"}}selected{{end}}>Review First</option>
+            <option value="always_approve" {{if eq .Worker.ReviewMode "always_approve"}}selected{{end}}>Always Approve</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Worker</label>
+          <select name="node_id" class="select">
+            <option value="">First available</option>
+            {{range .WorkerNodes}}
+            <option value="{{.ID}}" {{if eq .ID $.EditNodeID}}selected{{end}}>{{.Name}} ({{.Platform}})</option>
+            {{end}}
+          </select>
+        </div>
+      </div>
+
+      <h4 class="section-title" style="margin-top:1.5rem;">Guardrails</h4>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+        <div class="form-group" style="grid-column:1/-1;">
+          <label>Allowed Tools (comma-separated, empty = all)</label>
+          <input type="text" name="allowed_tools" class="input" value="{{.EditAllowedTools}}" placeholder="file_read, grep, bash, web_search">
+        </div>
+        <div class="form-group">
+          <label>Max Tokens per Turn</label>
+          <input type="number" name="max_tokens" class="input" value="{{if .EditMaxTokens}}{{.EditMaxTokens}}{{end}}" placeholder="0 = unlimited">
+        </div>
+        <div class="form-group">
+          <label>Max Cost per Day ($)</label>
+          <input type="number" step="0.01" name="max_cost" class="input" value="{{if .EditMaxCost}}{{printf "%.2f" .EditMaxCost}}{{end}}" placeholder="0 = unlimited">
+        </div>
+        <div class="form-group">
+          <label>Max Iterations per Turn</label>
+          <input type="number" name="max_iters" class="input" value="{{if .EditMaxIters}}{{.EditMaxIters}}{{end}}" placeholder="0 = unlimited">
+        </div>
+        <div class="form-group" style="grid-column:1/-1;">
+          <label>Allowed Paths (comma-separated, empty = all)</label>
+          <input type="text" name="allowed_repos" class="input" value="{{.EditAllowedRepos}}" placeholder="/home/user/project, /tmp/workspace">
+        </div>
+      </div>
+
+      <h4 class="section-title" style="margin-top:1.5rem;">Slack</h4>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+        <div class="form-group">
+          <label>Bot Token (xoxb-...)</label>
+          <input type="password" name="slack_bot_token" class="input" autocomplete="new-password" placeholder="{{if eq .SlackBotToken "saved"}}Saved; leave blank to keep it{{else}}xoxb-...{{end}}">
+        </div>
+        <div class="form-group">
+          <label>App Token (xapp-...)</label>
+          <input type="password" name="slack_app_token" class="input" autocomplete="new-password" placeholder="{{if eq .SlackAppToken "saved"}}Saved; leave blank to keep it{{else}}xapp-...{{end}}">
+        </div>
+        <div class="form-group">
+          <label>Channel</label>
+          <input type="text" name="slack_channel" class="input" value="{{.EditSlackChannel}}" placeholder="C01234567 or #channel-name">
+        </div>
+      </div>
+
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+        <button type="button" class="btn btn-ghost" data-conceal="edit-form">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+{{if .Worker.Persona}}
+<h3 class="section-title">Persona</h3>
+<div class="card" style="margin-bottom:1.5rem;">
+  <p style="font-size:0.85rem;color:var(--text);white-space:pre-wrap;">{{.Worker.Persona}}</p>
+</div>
+{{end}}
+
+<h3 class="section-title">Guardrails</h3>
+<div class="card" style="margin-bottom:1.5rem;">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;font-size:0.85rem;">
+    {{if .WorkerTools}}<div><span style="color:var(--text-muted);">Tools:</span> {{.WorkerTools}}</div>{{else}}<div><span style="color:var(--text-muted);">Tools:</span> All allowed</div>{{end}}
+    {{if .WorkerMaxTokens}}<div><span style="color:var(--text-muted);">Max Tokens/Turn:</span> {{.WorkerMaxTokens}}</div>{{else}}<div><span style="color:var(--text-muted);">Max Tokens/Turn:</span> Unlimited</div>{{end}}
+    {{if .WorkerMaxCost}}<div><span style="color:var(--text-muted);">Max Cost/Day:</span> ${{printf "%.2f" .WorkerMaxCost}}</div>{{else}}<div><span style="color:var(--text-muted);">Max Cost/Day:</span> Unlimited</div>{{end}}
+    {{if .WorkerMaxIters}}<div><span style="color:var(--text-muted);">Max Iterations:</span> {{.WorkerMaxIters}}</div>{{else}}<div><span style="color:var(--text-muted);">Max Iterations:</span> Unlimited</div>{{end}}
+    {{if .WorkerRepos}}<div style="grid-column:1/-1;"><span style="color:var(--text-muted);">Allowed Paths:</span> {{.WorkerRepos}}</div>{{end}}
+  </div>
+</div>
+
+{{if or .Worker.Channels .SlackChannel (eq .SlackBotToken "saved") (eq .SlackAppToken "saved") (eq .WebhookSecret "saved")}}
+<h3 class="section-title">Channels</h3>
+<div class="card" style="margin-bottom:1.5rem;">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;font-size:0.85rem;">
+    {{if .SlackChannel}}<div><span style="color:var(--text-muted);">Slack Channel:</span> {{.SlackChannel}}</div>{{end}}
+    <div><span style="color:var(--text-muted);">Slack Bot Token:</span> {{.SlackBotToken}}</div>
+    <div><span style="color:var(--text-muted);">Slack App Token:</span> {{.SlackAppToken}}</div>
+    <div><span style="color:var(--text-muted);">GitHub Webhook Secret:</span> {{.WebhookSecret}}</div>
+  </div>
+</div>
+{{end}}
+
+<h3 class="section-title">Recent Activity</h3>
+{{if .Activity}}
+<div style="display:flex;flex-direction:column;gap:0.5rem;">
+  {{range .Activity}}
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <div style="font-size:0.85rem;">{{.Summary}}</div>
+        <div style="font-size:0.75rem;color:var(--text-muted);">{{.TimeAgo}}</div>
+      </div>
+      <span class="badge {{if eq .Status "approved"}}badge-green{{else if eq .Status "rejected"}}badge-red{{else}}badge-gray{{end}}">{{.Status}}</span>
+    </div>
+  </div>
+  {{end}}
+</div>
+{{else}}
+<div class="empty">No activity yet</div>
+{{end}}
+{{end}}

@@ -1,0 +1,7 @@
+.git
+web/node_modules
+web/dist
+*.exe
+*.test
+docs/
+internal/hub/static/react/app.js

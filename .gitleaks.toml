@@ -1,0 +1,14 @@
+# Gitleaks settings for the secret scan in CI (.github/workflows/secret-scan.yml).
+# Uses the default rules, minus the fake values below, which tests and QA scripts
+# use on purpose. Add a value here only if it is fake; never allow a real key.
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Fake values used by tests and QA scripts"
+regexes = [
+  '''^c2FsdHNhbHRzYWx0c2FsdA$''',
+  '''^qa\-brave\-secret\-7731$''',
+  '''^s3cret\-from\-env$''',
+]

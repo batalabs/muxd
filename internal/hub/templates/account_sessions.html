@@ -1,0 +1,29 @@
+{{define "content"}}
+<div class="page-header"><h2>Your sessions</h2></div>
+<p>Connect a terminal with <code>muxd setup {{.Placement.Origin}}</code>, then run <code>muxd</code>.</p>
+{{if .Placement.Workers}}
+<form method="get" action="/access/sessions" class="filters">
+  <label for="worker">Worker</label>
+  <select id="worker" name="worker" class="select" required>
+    <option value="">Choose a worker</option>
+    {{range .Placement.Workers}}<option value="{{.ID}}" {{if eq .ID $.Placement.WorkerID}}selected{{end}}>{{.Name}} ({{.ID}}){{if not .Online}} (offline){{end}}</option>{{end}}
+  </select>
+  <button type="submit" class="btn btn-ghost">Load worker</button>
+</form>
+{{else}}<p>No workers have been assigned to you.</p>{{end}}
+{{with index .Placement.Models .Placement.WorkerID}}
+<form method="post" action="/access/sessions" class="filters">
+  <input type="hidden" name="worker" value="{{$.Placement.WorkerID}}">
+  <label for="model">Model</label><select id="model" name="model" class="select" required>
+    <option value="">Choose a model</option>
+    {{range .}}<option value="{{.ID}}" {{if .Disabled}}disabled{{end}}>{{.Label}} ({{.Source}}){{if .Disabled}} ({{.Disabled}}){{end}}</option>{{end}}
+  </select>
+  <button type="submit" class="btn btn-ghost">Create session</button>
+</form>
+{{end}}
+{{if .Placement.Created}}<p role="status">Session created. Select the same worker in the terminal and run <code>/resume {{.Placement.Created}}</code>.</p>{{end}}
+{{range .Placement.Sessions}}
+<div class="card"><strong>{{if .Title}}{{.Title}}{{else}}Untitled session{{end}}</strong> <code>{{.ID}}</code>
+  <span>{{.WorkerName}}{{if not .WorkerOnline}} (offline){{end}} · {{.ModelLabel}} · <code>{{.Workspace}}</code></span></div>
+{{else}}{{if .Placement.Workers}}<p>No sessions yet.</p>{{end}}{{end}}
+{{end}}

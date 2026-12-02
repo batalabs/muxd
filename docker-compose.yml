@@ -1,0 +1,52 @@
+# A shared muxd Hub with built-in username/password accounts, behind Caddy
+# for HTTPS.
+#
+#   docker compose up -d
+#   docker compose logs hub      # shows the one-time setup code
+#
+# Open https://localhost:8443/setup, enter the setup code, and create the owner.
+# Caddy uses its own local certificate authority (tls internal); trust its root
+# certificate (docker compose cp caddy:/data/caddy/pki/authorities/local/root.crt .)
+# or accept the browser warning for a local trial.
+#
+# To serve other machines, set MUXD_HUB_PUBLIC_ORIGIN in a .env file next to
+# this one to the address they use, for example https://hub.example:8443.
+#
+# Workers run on their own machines and pair with the Hub: in the dashboard,
+# open Worker access and create a pairing code, then on the worker run
+#   muxd worker join <public origin>
+# Pairing is not automated in this file.
+
+services:
+  hub:
+    build:
+      context: .
+      target: hub
+    environment:
+      MUXD_HUB_PUBLIC_ORIGIN: ${MUXD_HUB_PUBLIC_ORIGIN:-https://localhost:8443}
+    # Published here because caddy shares this service's network.
+    ports:
+      - "8443:8443"
+    volumes:
+      - hub-config:/root/.config/muxd
+      - hub-data:/root/.local/share/muxd
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2.10
+    network_mode: "service:hub"
+    environment:
+      MUXD_HUB_PUBLIC_ORIGIN: ${MUXD_HUB_PUBLIC_ORIGIN:-https://localhost:8443}
+    volumes:
+      - ./docker/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    restart: unless-stopped
+    depends_on:
+      - hub
+
+volumes:
+  hub-config:
+  hub-data:
+  caddy-data:
+  caddy-config:

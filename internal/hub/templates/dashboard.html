@@ -1,0 +1,81 @@
+{{define "content"}}
+<div class="page-header">
+  <h2>Dashboard</h2>
+  <button class="btn btn-ghost btn-sm" hx-get="/" hx-target="main" hx-swap="innerHTML" aria-label="Refresh dashboard" title="Refresh">↻</button>
+</div>
+
+<div class="stats">
+  <div class="stat-card">
+    <div class="label">Workers</div>
+    <div class="value">{{.Stats.Nodes}}</div>
+    <div class="sub">{{.Stats.NodesOnline}} online</div>
+  </div>
+  <div class="stat-card">
+    <div class="label">Agents</div>
+    <div class="value">{{.Stats.Workers}}</div>
+    <div class="sub">{{.Stats.WorkersActive}} active</div>
+  </div>
+  <div class="stat-card">
+    <div class="label">Sessions</div>
+    <div class="value">{{.Stats.Sessions}}</div>
+  </div>
+  <div class="stat-card">
+    <div class="label">Cost</div>
+    <div class="value">${{printf "%.2f" .Stats.Cost}}</div>
+    <div class="sub">{{printf "%.1f" .Stats.Tokens}}k tokens</div>
+  </div>
+</div>
+
+<div class="two-col">
+  <div>
+    <h3 class="section-title">Recent Sessions</h3>
+    {{if .RecentSessions}}
+    <div class="dashboard-list">
+      {{range .RecentSessions}}
+      <div class="dashboard-row">
+        <div class="dashboard-row-body">
+          <div class="title">{{.Title}}</div>
+          <div class="subtitle"><a href="/nodes/{{.NodeID}}">{{.NodeName}}</a> · {{.Provider}}/{{.Model}}</div>
+        </div>
+        <div class="dashboard-row-meta">
+          ${{printf "%.4f" .Cost}} · {{printf "%.1f" .Tokens}}k · {{.TimeAgo}}
+        </div>
+      </div>
+      {{end}}
+    </div>
+    <a href="/sessions" style="font-size:0.85rem;margin-top:0.75rem;display:inline-block;">View all sessions</a>
+    {{else}}
+    <p class="empty" style="padding:2rem 0;">No sessions yet</p>
+    {{end}}
+  </div>
+
+  <div>
+    <h3 class="section-title">Workers</h3>
+    {{if .Nodes}}
+    {{range .Nodes}}
+    <a href="/nodes/{{.ID}}" class="card" style="display:block;margin-bottom:0.5rem;text-decoration:none;color:inherit;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div class="title">{{.Name}}</div>
+        <span class="dot {{if eq .Status "online"}}dot-green{{else}}dot-gray{{end}}"></span>
+      </div>
+      <div class="subtitle">{{.Platform}}/{{.Arch}}</div>
+    </a>
+    {{end}}
+    {{else}}
+    <p class="empty" style="padding:2rem 0;">No workers connected</p>
+    {{end}}
+
+    {{if .CostByModel}}
+    <h3 class="section-title" style="margin-top:1.5rem;">Cost by Model</h3>
+    {{range .CostByModel}}
+    <div class="card" style="margin-bottom:0.5rem;">
+      <div style="display:flex;justify-content:space-between;font-size:0.85rem;">
+        <span style="color:var(--text)">{{.Model}}</span>
+        <span style="color:var(--text-muted)">${{printf "%.4f" .Cost}}</span>
+      </div>
+    </div>
+    {{end}}
+    {{end}}
+  </div>
+</div>
+{{end}}

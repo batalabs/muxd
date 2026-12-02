@@ -1,0 +1,10 @@
+/* muxd Hub stylesheet: the Cove kit look with the muxd purple accent.
+   Shared by the React dashboard, the Go fallback templates and the
+   standalone server-rendered pages. */
+@import url('/static/tokens.css');
+@import url('/static/base.css');
+@import url('/static/kit.css');
+@import url('/static/shell.css');
+@import url('/static/pages.css');
+@import url('/static/machine.css');
+@import url('/static/legacy.css');

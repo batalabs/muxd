@@ -1,0 +1,82 @@
+{{define "content"}}
+<div class="page-header">
+  <h2>Logs <span class="meta">{{len .Logs}} lines</span></h2>
+  <div class="log-actions">
+    <span id="live-indicator" class="badge badge-green" hidden><span class="live-dot"></span>Live</span>
+    <button id="stream-btn" type="button" class="btn btn-sm" aria-pressed="false">Live</button>
+    <button type="button" class="btn btn-ghost btn-sm" hx-get="/logs" hx-target="main" hx-swap="innerHTML" aria-label="Refresh logs">↻</button>
+  </div>
+</div>
+
+<div class="filters">
+  <input type="search" name="q" class="input" placeholder="Search messages" aria-label="Search logs"
+    hx-get="/logs" hx-trigger="keyup changed delay:300ms" hx-target="#log-list" hx-include=".filters" hx-vals='{"partial":"1"}'>
+  <select name="level" class="select" aria-label="Level" hx-get="/logs" hx-trigger="change" hx-target="#log-list" hx-include=".filters" hx-vals='{"partial":"1"}'>
+    <option value="">All levels</option>
+    <option value="error">Error</option>
+    <option value="warn">Warn</option>
+    <option value="info">Info</option>
+    <option value="debug">Debug</option>
+  </select>
+  <select name="node" class="select" aria-label="Worker" hx-get="/logs" hx-trigger="change" hx-target="#log-list" hx-include=".filters" hx-vals='{"partial":"1"}'>
+    <option value="">All workers</option>
+    {{range .NodeNames}}<option value="{{.}}">{{.}}</option>{{end}}
+  </select>
+</div>
+
+<ol id="log-list" class="log-viewer">
+  {{range .Logs}}
+  <li class="log-line">
+    <span class="log-time" title="{{.At}}">{{.Time}}</span>
+    <span class="log-level log-level-{{.Level}}">{{.Level}}</span>
+    <span class="log-msg">{{.Message}}<span class="log-node"> · {{.NodeName}}</span></span>
+  </li>
+  {{else}}
+  <li class="empty">No log lines yet. Workers send their warnings, errors and notable events here; a quiet Hub has few.</li>
+  {{end}}
+</ol>
+
+<script>
+if (typeof window._logEs === 'undefined') { window._logEs = null; }
+function stopStream() {
+  if (window._logEs) window._logEs.close();
+  window._logEs = null;
+  document.getElementById('stream-btn').setAttribute('aria-pressed', 'false');
+  document.getElementById('live-indicator').hidden = true;
+}
+function toggleStream() {
+  if (window._logEs) { stopStream(); return; }
+  const logList = document.getElementById('log-list');
+  window._logEs = new EventSource('/logs/live');
+  document.getElementById('stream-btn').setAttribute('aria-pressed', 'true');
+  document.getElementById('live-indicator').hidden = false;
+  window._logEs.addEventListener('log', function(e) {
+    const entry = JSON.parse(e.data);
+    const empty = logList.querySelector('.empty');
+    if (empty) empty.remove();
+    const line = document.createElement('li');
+    line.className = 'log-line log-fresh';
+    const lvl = entry.level || 'info';
+    const parts = [
+      ['log-time', new Date(entry.created_at).toLocaleTimeString()],
+      ['log-level log-level-' + lvl, lvl],
+      ['log-msg', entry.message]
+    ];
+    for (const [name, text] of parts) {
+      const span = document.createElement('span');
+      span.className = name;
+      span.textContent = text;
+      line.appendChild(span);
+    }
+    const node = document.createElement('span');
+    node.className = 'log-node';
+    node.textContent = ' · ' + (entry.node_name || '');
+    line.lastChild.appendChild(node);
+    logList.prepend(line);
+    while (logList.children.length > 500) logList.removeChild(logList.lastChild);
+  });
+  window._logEs.onerror = stopStream;
+}
+document.getElementById('stream-btn').addEventListener('click', toggleStream);
+</script>
+{{end}}

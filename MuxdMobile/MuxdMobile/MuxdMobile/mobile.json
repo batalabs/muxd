@@ -1,0 +1,11 @@
+{
+  "models": [
+    { "id": "claude-sonnet-4-6",          "display": "Claude Sonnet 4.6", "provider": "Claude" },
+    { "id": "claude-opus-4-6",             "display": "Claude Opus 4.6",   "provider": "Claude" },
+    { "id": "claude-haiku-4-5-20251001",   "display": "Claude Haiku 4.5",  "provider": "Claude" },
+    { "id": "claude-3-7-sonnet-20250219",  "display": "Claude Sonnet 3.7", "provider": "Claude" },
+    { "id": "claude-3-5-haiku-20241022",   "display": "Claude Haiku 3.5",  "provider": "Claude" },
+    { "id": "gpt-4o",                      "display": "GPT-4o",            "provider": "OpenAI" },
+    { "id": "gpt-4o-mini",                 "display": "GPT-4o mini",       "provider": "OpenAI" }
+  ]
+}

@@ -1,0 +1,130 @@
+{{define "layout"}}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{.Title}} · muxd Hub</title>
+  {{/* Apply the saved theme before first paint. No saved choice follows the system. Comments inside
+     inline scripts would be stripped by html/template and break the CSP hash. */}}
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem('muxd_theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="/static/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/static/favicon-16x16.png">
+  <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+  {{if .ReactData}}
+  <script type="module" src="/static/react/app.js"></script>
+  {{else}}
+  <script src="/static/htmx.min.js"></script>
+  {{end}}
+</head>
+<body{{if .AccountMode}} data-account-mode="true"{{end}}{{if .MemberMode}} data-member-mode="true"{{end}}{{if .LocalMode}} data-local-mode="true"{{end}}{{if .PasswordMode}} data-password-mode="true"{{end}}>
+  {{if .ReactData}}
+  <div id="hub-react" data-page="{{.ReactData}}"></div>
+  {{else if eq .Page "login"}}
+  <main class="login-main">
+    {{template "content" .}}
+  </main>
+  {{else}}
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-heading">
+        <a class="brand" href="/">
+          <img src="/static/favicon-32x32.png" width="20" height="20" alt="">
+          <span>muxd hub</span>
+          {{if .Version}}<span class="version">{{.Version}}</span>{{end}}
+        </a>
+        <button type="button" class="btn btn-ghost menu-toggle" aria-expanded="false" aria-controls="hub-menu" hidden>Menu</button>
+      </div>
+      <div class="sidebar-menu" id="hub-menu">
+        <nav class="nav" aria-label="Hub">
+          {{if .AccountMode}}<a href="/access/sessions"{{if eq .Page "account_sessions"}} aria-current="page"{{end}}>Your sessions</a><a href="/access/devices">Signed-in devices</a>{{end}}
+          {{if not .MemberMode}}
+          <a href="/"{{if eq .Page "dashboard"}} aria-current="page"{{end}}>Dashboard</a>
+          {{if .LocalMode}}<a href="/local/models">Models</a>{{end}}
+          <a href="/sessions"{{if eq .Page "sessions"}} aria-current="page"{{end}}>Sessions</a>
+          <a href="/nodes"{{if eq .Page "nodes"}} aria-current="page"{{else if or (eq .Page "node_detail") (eq .Page "node_config")}} aria-current="true"{{end}}>Workers</a>
+          <a href="/workers"{{if eq .Page "workers"}} aria-current="page"{{else if eq .Page "worker_detail"}} aria-current="true"{{end}}>Agents</a>
+          {{if .AccountMode}}<a href="/access/workers">Worker access</a><a href="/access/members">Members</a><a href="/access/models">Models</a>{{end}}
+          <a href="/logs"{{if eq .Page "logs"}} aria-current="page"{{end}}>Logs</a>
+          <a href="/memory"{{if eq .Page "memory"}} aria-current="page"{{end}}>Memory</a>
+          <a href="/settings"{{if eq .Page "settings"}} aria-current="page"{{end}}>Settings</a>
+          {{end}}
+        </nav>
+        <div class="s-theme">
+          <div class="c-tabs-list c-segs" role="group" aria-label="Theme">
+            <button type="button" class="c-tab" data-theme-choice="system">System</button>
+            <button type="button" class="c-tab" data-theme-choice="light">Light</button>
+            <button type="button" class="c-tab" data-theme-choice="dark">Dark</button>
+          </div>
+        </div>
+        <div class="sidebar-footer">
+          <form method="POST" action="/logout">
+            <button type="submit" class="btn btn-ghost">Log out</button>
+          </form>
+        </div>
+      </div>
+    </aside>
+    <main class="main" id="main-content" tabindex="-1">
+      {{template "content" .}}
+    </main>
+  </div>
+  {{end}}
+  {{if not .ReactData}}
+  <script>
+    (function(){
+      var root = document.documentElement;
+      var choices = document.querySelectorAll('[data-theme-choice]');
+      function mark() {
+        var current = root.getAttribute('data-theme') || 'system';
+        choices.forEach(function (button) {
+          button.setAttribute('aria-pressed', String(button.getAttribute('data-theme-choice') === current));
+        });
+      }
+      choices.forEach(function (button) {
+        button.addEventListener('click', function () {
+          var choice = button.getAttribute('data-theme-choice');
+          if (choice === 'system') root.removeAttribute('data-theme');
+          else root.setAttribute('data-theme', choice);
+          try {
+            if (choice === 'system') localStorage.removeItem('muxd_theme');
+            else localStorage.setItem('muxd_theme', choice);
+          } catch (e) {}
+          mark();
+        });
+      });
+      mark();
+      document.addEventListener('click', function (event) {
+        var button = event.target.closest('[data-reveal],[data-conceal]');
+        if (!button) return;
+        var target = document.getElementById(button.getAttribute('data-reveal') || button.getAttribute('data-conceal'));
+        if (!target) return;
+        if (button.hasAttribute('data-reveal')) {
+          target.style.display = 'block';
+          button.style.display = 'none';
+        } else {
+          target.style.display = 'none';
+        }
+      });
+      var menu = document.querySelector('.menu-toggle');
+      if (menu) {
+        menu.addEventListener('click', function() {
+          var isOpen = menu.getAttribute('aria-expanded') === 'true';
+          menu.setAttribute('aria-expanded', String(!isOpen));
+        });
+        menu.hidden = false;
+      }
+    })();
+  </script>
+  {{end}}
+</body>
+</html>
+{{end}}
